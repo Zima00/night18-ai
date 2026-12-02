@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="Prywatne studio AI NIGHT18">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>NIGHT18 AI</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="moon">☾</span><div><b>NIGHT18</b><small>PRIVATE AI STUDIO</small></div></div>
+    <span class="local-pill">PRYWATNE STUDIO</span>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">TWOJE OSOBISTE STUDIO</p>
+      <h1>Twórz po<br><span>swojemu.</span></h1>
+      <p class="muted">Prompty, projekty i Twoja prywatna biblioteka w jednym miejscu.</p>
+    </section>
+    <nav class="tabs" aria-label="Sekcje">
+      <button class="tab active" data-tab="create">Tworzenie</button>
+      <button class="tab" data-tab="gallery">Galeria</button>
+      <button class="tab" data-tab="history">Historia</button>
+      <button class="tab" data-tab="settings">Ustawienia</button>
+    </nav>
+    <section id="create" class="panel active">
+      <div class="mode-switch">
+        <button class="mode active" data-mode="image">▧ Obraz</button>
+        <button class="mode" data-mode="video">▣ Film</button>
+      </div>
+      <label for="prompt">Twój prompt</label>
+      <textarea id="prompt" rows="5" placeholder="Opisz, co chcesz stworzyć..."></textarea>
+      <div class="row">
+        <div class="field"><label for="quality">Jakość</label><select id="quality"><option value="standard">Standard</option><option value="high">Wysoka</option><option value="ultra">Ultra (jeśli silnik obsługuje)</option></select></div>
+        <div class="field video-only hidden"><label for="duration">Długość filmu</label><select id="duration"><option value="4">4 sekundy</option><option value="6">6 sekund</option><option value="8">8 sekund</option><option value="10">10 sekund</option></select></div>
+      </div>
+      <div class="row video-only hidden">
+        <div class="field"><label for="ratio">Format</label><select id="ratio"><option>16:9</option><option>9:16</option><option>1:1</option></select></div>
+        <div class="field"><label for="motion">Ruch</label><select id="motion"><option value="low">Delikatny</option><option value="medium">Średni</option><option value="high">Dynamiczny</option></select></div>
+      </div>
+      <button id="generate" class="primary">Przygotuj generowanie</button>
+      <p id="status" class="status" role="status">Silnik AI nie jest jeszcze podłączony. Najpierw skonfigurujemy dostawcę.</p>
+      <div class="note"><b>Uczciwie:</b> ten starter nie udaje, że generuje pliki. Po podłączeniu zgodnego dostawcy przycisk wyśle prompt do prawdziwego API.</div>
+      <h3>Zapisane prompty</h3>
+      <div class="save-row"><input id="promptName" placeholder="Nazwa promptu"><button id="savePrompt" class="secondary">Zapisz</button></div>
+      <div id="promptList" class="list"></div>
+    </section>
+    <section id="gallery" class="panel">
+      <div class="section-head"><div><h2>Twoja galeria</h2><p class="muted">Pliki zapisane lokalnie na tym urządzeniu.</p></div><label class="upload secondary">Dodaj pliki<input id="fileInput" type="file" accept="image/*,video/*" multiple hidden></label></div>
+      <div id="galleryGrid" class="gallery-grid"></div>
+      <p id="emptyGallery" class="empty">Galeria jest jeszcze pusta. Dodaj własne zdjęcia lub filmy.</p>
+    </section>
+    <section id="history" class="panel">
+      <h2>Historia działań</h2><div id="historyList" class="list"></div>
+      <p id="emptyHistory" class="empty">Tutaj pojawi się historia Twoich promptów i generowań.</p>
+    </section>
+    <section id="settings" class="panel">
+      <h2>Ustawienia prywatności</h2>
+      <div class="setting"><div><b>Przechowywanie lokalne</b><p class="muted">Galeria i prompty są przechowywane w pamięci przeglądarki.</p></div><span class="tag">LOKALNIE</span></div>
+      <div class="setting"><div><b>Połączenie z AI</b><p class="muted">Klucz API dodamy po stronie bezpiecznego serwera pośredniczącego. Nie wpisuj sekretnego klucza do tej aplikacji.</p></div><span class="tag warn">NIEPODŁĄCZONE</span></div>
+      <button id="exportData" class="secondary full">Eksportuj prompty i historię</button>
+      <button id="clearData" class="danger full">Wyczyść prompty i historię</button>
+      <p class="note">PWA nie jest sejfem: ktoś z dostępem do odblokowanego telefonu może zobaczyć aplikację. Ustaw blokadę ekranu i nie zapisuj w niej materiałów bez zgody przedstawionych osób.</p>
+    </section>
+  </main>
+  <footer>NIGHT18 AI · WERSJA STARTOWA 0.1</footer>
+  <script src="app.js"></script>
+</body>
+</html>
