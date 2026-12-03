@@ -1,0 +1,15 @@
+NIGHT18 AI — zestaw do zbudowania APK
+
+Wgraj zawartość tego archiwum do głównego katalogu repozytorium GitHub:
+Zima00/night18-ai
+
+Ważne:
+- Zachowaj istniejący plik NIGHT18_AI_starter_PWA.zip w repozytorium.
+- Po wgraniu plików otwórz zakładkę Actions.
+- Wybierz workflow „Build NIGHT18 AI APK”.
+- Kliknij „Run workflow”.
+- Po zakończeniu otwórz ukończone uruchomienie i pobierz artifact „NIGHT18-AI-APK”.
+- W pobranym ZIP-ie znajduje się app-debug.apk.
+
+To jest debug APK do instalacji/testów. Nie jest to jeszcze podpisana wersja do publikacji w Sklepie Play.
+Ten pakiet opakowuje istniejący PWA. Nie dodaje dostawcy generowania obrazów/filmów AI ani backendu.
