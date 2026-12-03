@@ -1,0 +1,67 @@
+name: Build NIGHT18 AI APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Prepare PWA files
+        shell: bash
+        run: |
+          set -e
+          mkdir -p extracted www
+          unzip -q NIGHT18_AI_starter_PWA.zip -d extracted
+          INDEX_PATH="$(find extracted -type f -name index.html -print -quit)"
+          if [ -z "$INDEX_PATH" ]; then
+            echo "Nie znaleziono index.html w NIGHT18_AI_starter_PWA.zip"
+            exit 1
+          fi
+          APP_DIR="$(dirname "$INDEX_PATH")"
+          cp -R "$APP_DIR"/. www/
+          test -f www/index.html
+          echo "Pliki aplikacji przygotowane:"
+          ls -la www
+
+      - name: Install Capacitor
+        run: npm install
+
+      - name: Add Android platform
+        run: npx cap add android
+
+      - name: Sync Android project
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NIGHT18-AI-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
